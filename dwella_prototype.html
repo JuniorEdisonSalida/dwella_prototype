@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dwella — Interactive App Prototype</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f5f0eb;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .header h1 {
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    color: #2c2c2c;
+    font-weight: 500;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header p {
+    font-size: 14px;
+    color: #a09080;
+  }
+  .header .bar {
+    width: 40px; height: 3px; background: #d4a96a;
+    border-radius: 2px; margin: 10px auto 0;
+  }
+  .phone-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .phone {
+    width: 375px;
+    background: #fafaf8;
+    border-radius: 44px;
+    border: 10px solid #2c2c2c;
+    overflow: hidden;
+    position: relative;
+  }
+  .notch-bar {
+    background: #2c2c2c;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .notch {
+    width: 100px; height: 16px;
+    background: #1a1a1a;
+    border-radius: 0 0 12px 12px;
+  }
+  .screen { display: none; }
+  .screen.active { display: block; }
+  .pal-card { cursor: pointer; transition: border 0.12s, background 0.12s; }
+  .style-tag { cursor: pointer; transition: all 0.12s; }
+  .room-card { cursor: pointer; transition: all 0.12s; }
+  .tab-btn {
+    cursor: pointer; padding: 9px 16px; font-size: 13px;
+    border-bottom: 2px solid transparent; color: #a09080;
+    white-space: nowrap; transition: all 0.12s;
+  }
+  .tab-btn.on { color: #d4a96a; border-bottom: 2px solid #d4a96a; font-weight: 500; }
+  .tab-panel { display: none; }
+  .tab-panel.on { display: block; }
+  .home-btn {
+    margin-top: 24px;
+    padding: 12px 32px;
+    background: #2c2c2c;
+    color: #fff;
+    border: none;
+    border-radius: 24px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity 0.15s;
+  }
+  .home-btn:hover { opacity: 0.85; }
+  .progress-bar-outer {
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px; margin-top: 16px;
+  }
+  .sdot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #ede8e0; transition: background 0.2s;
+  }
+  .sdot.on { background: #d4a96a; }
+  .screen-label {
+    font-size: 12px; color: #a09080; margin-top: 10px;
+    text-align: center; font-family: inherit;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>dwella</h1>
+  <div class="bar"></div>
+  <p style="margin-top:10px">Interactive app prototype · Tap through all 6 screens</p>
+</div>
+
+<div class="phone-wrap">
+  <div class="phone">
+    <div class="notch-bar"><div class="notch"></div></div>
+
+    <!-- Progress dots + label inside phone top -->
+    <div style="background:#fff;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid #ede8e0">
+      <div id="screen-label" style="font-size:11px;color:#a09080">1 of 6 · Palette</div>
+      <div style="display:flex;gap:5px">
+        <div class="sdot on" id="d0"></div>
+        <div class="sdot" id="d1"></div>
+        <div class="sdot" id="d2"></div>
+        <div class="sdot" id="d3"></div>
+        <div class="sdot" id="d4"></div>
+        <div class="sdot" id="d5"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 0: Palette -->
+    <div id="s0" class="screen active">
+      <div style="background:#fff;padding:20px 20px 0;text-align:center">
+        <div style="font-size:28px;font-weight:500;color:#2c2c2c;font-family:Georgia,serif;margin-bottom:3px">dwella</div>
+        <div style="width:38px;height:3px;background:#d4a96a;border-radius:2px;margin:0 auto 18px"></div>
+        <div style="font-size:17px;font-weight:500;color:#2c2c2c;margin-bottom:5px">Choose your vibe</div>
+        <div style="font-size:13px;color:#a09080;margin-bottom:18px">Pick a palette. Change it anytime in Settings.</div>
+      </div>
+      <div style="padding:0 16px;display:flex;flex-direction:column;gap:9px">
+        <div class="pal-card" onclick="selPal(0)" style="border:2px solid #d4a96a;background:#fbf6ef;border-radius:13px;padding:11px 14px;display:flex;align-items:center;gap:14px">
+          <div style="display:flex;gap:4px;flex-shrink:0">
+            <div style="width:16px;height:32px;border-radius:5px;background:#fafaf8;border:0.5px solid #ede8e0"></div>
+            <div style="width:16px;height:32px;border-radius:5px;background:#d4a96a"></div>
+            <div style="width:16px;height:32px;border-radius:5px;background:#a0c4b8"></div>
+            <div style="width:16px;height:32px;border-radius:5px;background:#2c2c2c"></div>
+          </div>
+          <div style="flex:1"><div style="font-size:13px;font-weight:500;color:#2c2c2c">Warm linen</div><div style="font-size:11px;color:#a09080;margin-top:2px">Cream, sand & sage</div></div>
+          <div id="pc0" style="width:20px;height:20px;border-radius:50%;background:#d4a96a;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-check" style="font-size:12px;color:#fff"></i></div>
+        </div>
+        <div class="pal-card" onclick="selPal(1)" style="border:0.5px solid #ede8e0;background:#fff;border-radius:13px;padding:11px 14px;display:flex;align-items:center;gap:14px">
+          <div style="display:flex;gap:4px;flex-shrink:0">
+            <div style="width:16px;height:32px;border-radius:5px;background:#f5fbfd;border:0.5px solid #c8e4f0"></div>
+            <div style="width:16px;height:32px;border-radius:5px;background:#5b9db8"></div>
+            <div style="width:16px;height:32px;border-radius:5px;background:#a8d4c0"></div>
+            <div style="width:16px;height:32px;border-radius:5px;background:#2e6a84"></div>
+          </div>
+          <div style="flex:1"><div style="font-size:13px;font-weight:500;color:#2c2c2c">Coastal breeze</div><div style="font-size:11px;color:#a09080;margin-top:2px">Sky blue & seafoam</div></div>
+          <div id="pc1" style="width:20px;height:20px;border-radius:50%;background:#e8e0d8;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-check" style="font-size:12px;color:#c8bfb0"></i></div>
+        </div>
+        <div class="pal-card" onclick="selPal(2)" style="border:0.5px solid #ede8e0;background:#fff;border-radius:13px;padding:11px 14px;display:flex;align-items:center;gap:14px">
+          <div style="display:flex;gap:4px;flex-shrink:0">
+            <div style="width:16px;height:32px;border-radius:5px;background:#fff8f5;border:0.5px solid #f0d8d0"></div>
+            <div style="width:16px;height:32px;border-radius:5px;background:#e86040"></div>
+            <div style="width:16px;height:32px;border-radius:5px;background:#4db880"></div>
+            <div style="width:16px;height:32px;border-radius:5px;background:#5a3520"></div>
+          </div>
+          <div style="flex:1"><div style="font-size:13px;font-weight:500;color:#2c2c2c">Terracotta</div><div style="font-size:11px;color:#a09080;margin-top:2px">Bold coral & deep brown</div></div>
+          <div id="pc2" style="width:20px;height:20px;border-radius:50%;background:#e8e0d8;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-check" style="font-size:12px;color:#c8bfb0"></i></div>
+        </div>
+        <div class="pal-card" onclick="selPal(3)" style="border:0.5px solid #ede8e0;background:#fff;border-radius:13px;padding:11px 14px;display:flex;align-items:center;gap:14px">
+          <div style="display:flex;gap:4px;flex-shrink:0">
+            <div style="width:16px;height:32px;border-radius:5px;background:#f8f8f8;border:0.5px solid #e0e0e0"></div>
+            <div style="width:16px;height:32px;border-radius:5px;background:#222"></div>
+            <div style="width:16px;height:32px;border-radius:5px;background:#888"></div>
+            <div style="width:16px;height:32px;border-radius:5px;background:#ccc"></div>
+          </div>
+          <div style="flex:1"><div style="font-size:13px;font-weight:500;color:#2c2c2c">Studio noir</div><div style="font-size:11px;color:#a09080;margin-top:2px">Minimal black & white</div></div>
+          <div id="pc3" style="width:20px;height:20px;border-radius:50%;background:#e8e0d8;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-check" style="font-size:12px;color:#c8bfb0"></i></div>
+        </div>
+        <div class="pal-card" onclick="selPal(4)" style="border:0.5px solid #ede8e0;background:#fff;border-radius:13px;padding:11px 14px;display:flex;align-items:center;gap:14px">
+          <div style="display:flex;gap:4px;flex-shrink:0">
+            <div style="width:16px;height:32px;border-radius:5px;background:#f0f8f0;border:0.5px solid #c8e0c8"></div>
+            <div style="width:16px;height:32px;border-radius:5px;background:#4a8c5c"></div>
+            <div style="width:16px;height:32px;border-radius:5px;background:#a8cc90"></div>
+            <div style="width:16px;height:32px;border-radius:5px;background:#d4a96a"></div>
+          </div>
+          <div style="flex:1"><div style="font-size:13px;font-weight:500;color:#2c2c2c">Garden fresh</div><div style="font-size:11px;color:#a09080;margin-top:2px">Forest green & warm tan</div></div>
+          <div id="pc4" style="width:20px;height:20px;border-radius:50%;background:#e8e0d8;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-check" style="font-size:12px;color:#c8bfb0"></i></div>
+        </div>
+      </div>
+      <div style="padding:18px 16px 22px">
+        <div id="pal-btn" onclick="goTo(1)" style="background:#d4a96a;color:#fff;border-radius:24px;padding:14px;text-align:center;font-size:15px;font-weight:500;cursor:pointer">Continue with Warm linen</div>
+      </div>
+    </div>
+
+    <!-- SCREEN 1: Profile -->
+    <div id="s1" class="screen">
+      <div style="padding:26px 20px 0;text-align:center">
+        <div style="width:60px;height:60px;border-radius:50%;background:#fbf6ef;border:0.5px solid #ede8e0;display:flex;align-items:center;justify-content:center;margin:0 auto 14px"><i class="ti ti-user" style="font-size:28px;color:#d4a96a"></i></div>
+        <div style="font-size:17px;font-weight:500;color:#2c2c2c;margin-bottom:5px">Set up your profile</div>
+        <div style="font-size:13px;color:#a09080;margin-bottom:22px">Personalise your Dwella experience.</div>
+      </div>
+      <div style="padding:0 20px;display:flex;flex-direction:column;gap:14px">
+        <div>
+          <div style="font-size:11px;color:#a09080;margin-bottom:5px;padding-left:2px">Full name</div>
+          <div style="background:#fff;border:0.5px solid #ede8e0;border-radius:12px;padding:12px 14px;font-size:14px;color:#2c2c2c">Alex Johnson</div>
+        </div>
+        <div>
+          <div style="font-size:11px;color:#a09080;margin-bottom:5px;padding-left:2px">Username</div>
+          <div style="background:#fff;border:1px solid #d4a96a;border-radius:12px;padding:12px 14px;font-size:14px;color:#2c2c2c;display:flex;justify-content:space-between;align-items:center"><span>@alexj</span><i class="ti ti-pencil" style="font-size:14px;color:#d4a96a"></i></div>
+        </div>
+        <div>
+          <div style="font-size:11px;color:#a09080;margin-bottom:8px;padding-left:2px">Design style</div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px">
+            <div class="style-tag" onclick="toggleTag(this)" style="border:1.5px solid #d4a96a;border-radius:20px;padding:6px 13px;font-size:12px;color:#c8985a;background:#fbf6ef">Scandinavian</div>
+            <div class="style-tag" onclick="toggleTag(this)" style="border:0.5px solid #ede8e0;border-radius:20px;padding:6px 13px;font-size:12px;color:#a09080;background:#fff">Minimalist</div>
+            <div class="style-tag" onclick="toggleTag(this)" style="border:1.5px solid #d4a96a;border-radius:20px;padding:6px 13px;font-size:12px;color:#c8985a;background:#fbf6ef">Coastal</div>
+            <div class="style-tag" onclick="toggleTag(this)" style="border:0.5px solid #ede8e0;border-radius:20px;padding:6px 13px;font-size:12px;color:#a09080;background:#fff">Bohemian</div>
+            <div class="style-tag" onclick="toggleTag(this)" style="border:0.5px solid #ede8e0;border-radius:20px;padding:6px 13px;font-size:12px;color:#a09080;background:#fff">Industrial</div>
+            <div class="style-tag" onclick="toggleTag(this)" style="border:0.5px solid #ede8e0;border-radius:20px;padding:6px 13px;font-size:12px;color:#a09080;background:#fff">Mid-century</div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:22px 20px 24px;display:flex;gap:10px">
+        <div onclick="goTo(0)" style="border:0.5px solid #ede8e0;color:#a09080;border-radius:24px;padding:13px 20px;font-size:14px;cursor:pointer;background:#fff">Back</div>
+        <div onclick="goTo(2)" style="flex:1;background:#d4a96a;color:#fff;border-radius:24px;padding:13px;text-align:center;font-size:15px;font-weight:500;cursor:pointer">Continue</div>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: Permissions -->
+    <div id="s2" class="screen">
+      <div style="padding:26px 20px 0;text-align:center">
+        <div style="width:60px;height:60px;border-radius:50%;background:#fbf6ef;border:0.5px solid #ede8e0;display:flex;align-items:center;justify-content:center;margin:0 auto 14px"><i class="ti ti-shield-check" style="font-size:28px;color:#d4a96a"></i></div>
+        <div style="font-size:17px;font-weight:500;color:#2c2c2c;margin-bottom:5px">A couple of quick asks</div>
+        <div style="font-size:13px;color:#a09080;line-height:1.5;margin-bottom:22px">Change permissions anytime in phone settings.</div>
+      </div>
+      <div style="padding:0 20px;display:flex;flex-direction:column;gap:12px">
+        <div style="background:#fff;border:0.5px solid #ede8e0;border-radius:16px;padding:16px">
+          <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:12px">
+            <div style="width:44px;height:44px;border-radius:12px;background:#fbf6ef;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-camera" style="font-size:22px;color:#d4a96a"></i></div>
+            <div><div style="font-size:14px;font-weight:500;color:#2c2c2c;margin-bottom:3px">Camera & photos</div><div style="font-size:12px;color:#a09080;line-height:1.4">For AR room previews and photo uploads.</div></div>
+          </div>
+          <div id="cam-btn" onclick="grantPerm('cam')" style="background:#d4a96a;color:#fff;border-radius:20px;padding:10px;text-align:center;font-size:13px;font-weight:500;cursor:pointer">Allow camera access</div>
+        </div>
+        <div style="background:#fff;border:0.5px solid #ede8e0;border-radius:16px;padding:16px">
+          <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:12px">
+            <div style="width:44px;height:44px;border-radius:12px;background:#fbf6ef;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-bell" style="font-size:22px;color:#d4a96a"></i></div>
+            <div><div style="font-size:14px;font-weight:500;color:#2c2c2c;margin-bottom:3px">Notifications</div><div style="font-size:12px;color:#a09080;line-height:1.4">Collaboration, challenges & design tips.</div></div>
+          </div>
+          <div id="notif-btn" onclick="grantPerm('notif')" style="background:#d4a96a;color:#fff;border-radius:20px;padding:10px;text-align:center;font-size:13px;font-weight:500;cursor:pointer">Allow notifications</div>
+        </div>
+      </div>
+      <div style="padding:14px 20px 6px;text-align:center;font-size:12px;color:#b0a898;cursor:pointer" onclick="goTo(3)">Skip for now</div>
+      <div style="padding:6px 20px 24px;display:flex;gap:10px">
+        <div onclick="goTo(1)" style="border:0.5px solid #ede8e0;color:#a09080;border-radius:24px;padding:13px 20px;font-size:14px;cursor:pointer;background:#fff">Back</div>
+        <div onclick="goTo(3)" style="flex:1;background:#d4a96a;color:#fff;border-radius:24px;padding:13px;text-align:center;font-size:15px;font-weight:500;cursor:pointer">Continue</div>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: Home -->
+    <div id="s3" class="screen">
+      <div style="background:#fff;padding:14px 18px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid #ede8e0">
+        <div style="font-size:22px;font-weight:500;color:#2c2c2c;font-family:Georgia,serif">dwella</div>
+        <div style="display:flex;gap:14px;align-items:center">
+          <i class="ti ti-bell" style="color:#a09080;font-size:20px"></i>
+          <div style="width:32px;height:32px;border-radius:50%;background:#d4a96a;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff">AJ</div>
+        </div>
+      </div>
+      <div style="background:#fff;padding:12px 18px 10px">
+        <div style="font-size:16px;font-weight:500;color:#2c2c2c">Welcome home, Alex.</div>
+        <div style="font-size:12px;color:#a09080;margin-top:2px">Ready to design something beautiful?</div>
+      </div>
+      <div style="background:#fff;padding:0 16px 12px">
+        <div style="background:#f5f0eb;border-radius:20px;display:flex;align-items:center;gap:8px;padding:8px 14px;border:0.5px solid #ede8e0">
+          <i class="ti ti-search" style="color:#a09080;font-size:16px"></i>
+          <span style="color:#bbb0a0;font-size:13px">Search styles, rooms, users…</span>
+        </div>
+      </div>
+      <div style="padding:4px 16px 10px;background:#fff;border-bottom:0.5px solid #ede8e0">
+        <div style="display:flex;gap:8px">
+          <div style="background:#d4a96a;color:#fff;border-radius:20px;padding:5px 14px;font-size:12px;font-weight:500">For you</div>
+          <div style="border:0.5px solid #d4a96a;color:#d4a96a;border-radius:20px;padding:5px 14px;font-size:12px">Following</div>
+          <div style="border:0.5px solid #d4a96a;color:#d4a96a;border-radius:20px;padding:5px 14px;font-size:12px">Trending</div>
+        </div>
+      </div>
+      <div style="padding:12px 16px 6px;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:13px;font-weight:500;color:#2c2c2c">Your projects</span>
+        <div onclick="goTo(4)" style="display:flex;align-items:center;gap:4px;color:#d4a96a;font-size:12px;cursor:pointer"><i class="ti ti-plus" style="font-size:13px"></i> New project</div>
+      </div>
+      <div style="padding:4px 16px 12px">
+        <div style="background:#fbf6ef;border:1.5px dashed #e0cdb0;border-radius:14px;padding:18px;text-align:center">
+          <div style="width:44px;height:44px;border-radius:50%;background:#fff;border:0.5px solid #ede8e0;display:flex;align-items:center;justify-content:center;margin:0 auto 10px"><i class="ti ti-plus" style="font-size:20px;color:#d4a96a"></i></div>
+          <div style="font-size:13px;font-weight:500;color:#2c2c2c;margin-bottom:4px">Start your first project</div>
+          <div style="font-size:11px;color:#a09080;margin-bottom:12px">Pick a room and start designing</div>
+          <div onclick="goTo(4)" style="background:#d4a96a;color:#fff;border-radius:18px;padding:8px 18px;font-size:12px;font-weight:500;display:inline-block;cursor:pointer">Create a room</div>
+        </div>
+      </div>
+      <div style="padding:6px 16px 8px;display:flex;align-items:center;justify-content:space-between">
+        <span style="font-size:13px;font-weight:500;color:#2c2c2c">Discover</span>
+      </div>
+      <div style="padding:0 16px 8px">
+        <div style="background:#fff;border-radius:14px;border:0.5px solid #ede8e0;overflow:hidden">
+          <div style="background:#f0e8dc;height:100px;display:flex;align-items:center;justify-content:center">
+            <i class="ti ti-armchair" style="font-size:40px;color:#c8a070;opacity:0.75"></i>
+          </div>
+          <div style="padding:10px 12px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+              <div style="width:24px;height:24px;border-radius:50%;background:#d4a96a;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:#fff">SR</div>
+              <span style="font-size:12px;font-weight:500;color:#2c2c2c">Sofia R.</span>
+              <span style="font-size:11px;color:#a09080;margin-left:auto">2h ago</span>
+            </div>
+            <div style="font-size:12px;color:#555;margin-bottom:7px">Scandi refresh — warm oak + linen</div>
+            <div style="display:flex;gap:14px;border-top:0.5px solid #ede8e0;padding-top:7px">
+              <div style="display:flex;align-items:center;gap:4px;color:#a09080;font-size:12px"><i class="ti ti-heart" style="font-size:15px"></i> 284</div>
+              <div style="display:flex;align-items:center;gap:4px;color:#a09080;font-size:12px"><i class="ti ti-message-circle" style="font-size:15px"></i> 31</div>
+              <div style="margin-left:auto;color:#a09080"><i class="ti ti-bookmark" style="font-size:15px"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="height:56px;background:#fff;border-top:0.5px solid #ede8e0;display:flex;align-items:center;justify-content:space-around;padding:0 8px">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:3px">
+          <i class="ti ti-home" style="font-size:22px;color:#d4a96a"></i>
+          <div style="width:4px;height:4px;border-radius:50%;background:#d4a96a"></div>
+        </div>
+        <i class="ti ti-search" style="font-size:22px;color:#c8bfb0"></i>
+        <div onclick="goTo(4)" style="width:44px;height:44px;border-radius:50%;background:#2c2c2c;display:flex;align-items:center;justify-content:center;cursor:pointer"><i class="ti ti-plus" style="font-size:22px;color:#fff"></i></div>
+        <i class="ti ti-users" style="font-size:22px;color:#c8bfb0"></i>
+        <i class="ti ti-user" style="font-size:22px;color:#c8bfb0"></i>
+      </div>
+    </div>
+
+    <!-- SCREEN 4: New Project -->
+    <div id="s4" class="screen">
+      <div style="background:#fff;padding:13px 18px;display:flex;align-items:center;gap:12px;border-bottom:0.5px solid #ede8e0">
+        <i class="ti ti-arrow-left" style="font-size:20px;color:#a09080;cursor:pointer" onclick="goTo(3)"></i>
+        <div style="font-size:15px;font-weight:500;color:#2c2c2c;flex:1">New project</div>
+        <div style="font-size:12px;color:#d4a96a;font-weight:500;cursor:pointer">Save draft</div>
+      </div>
+      <div style="padding:16px 18px 0">
+        <div style="font-size:11px;color:#a09080;margin-bottom:5px">Project name</div>
+        <div style="background:#fff;border:1px solid #d4a96a;border-radius:12px;padding:11px 14px;font-size:14px;color:#2c2c2c;display:flex;justify-content:space-between;margin-bottom:16px"><span>My living room</span><i class="ti ti-pencil" style="font-size:14px;color:#d4a96a"></i></div>
+        <div style="font-size:11px;color:#a09080;margin-bottom:8px">Room type</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:16px">
+          <div class="room-card" onclick="selRoom(this)" style="border:2px solid #d4a96a;background:#fbf6ef;border-radius:12px;padding:11px 6px;text-align:center"><i class="ti ti-sofa" style="font-size:22px;color:#d4a96a"></i><div style="font-size:10px;font-weight:500;color:#c8985a;margin-top:5px">Living room</div></div>
+          <div class="room-card" onclick="selRoom(this)" style="border:0.5px solid #ede8e0;background:#fff;border-radius:12px;padding:11px 6px;text-align:center"><i class="ti ti-bed" style="font-size:22px;color:#c8bfb0"></i><div style="font-size:10px;font-weight:500;color:#a09080;margin-top:5px">Bedroom</div></div>
+          <div class="room-card" onclick="selRoom(this)" style="border:0.5px solid #ede8e0;background:#fff;border-radius:12px;padding:11px 6px;text-align:center"><i class="ti ti-tools-kitchen-2" style="font-size:22px;color:#c8bfb0"></i><div style="font-size:10px;font-weight:500;color:#a09080;margin-top:5px">Kitchen</div></div>
+          <div class="room-card" onclick="selRoom(this)" style="border:0.5px solid #ede8e0;background:#fff;border-radius:12px;padding:11px 6px;text-align:center"><i class="ti ti-bath" style="font-size:22px;color:#c8bfb0"></i><div style="font-size:10px;font-weight:500;color:#a09080;margin-top:5px">Bathroom</div></div>
+          <div class="room-card" onclick="selRoom(this)" style="border:0.5px solid #ede8e0;background:#fff;border-radius:12px;padding:11px 6px;text-align:center"><i class="ti ti-tool" style="font-size:22px;color:#c8bfb0"></i><div style="font-size:10px;font-weight:500;color:#a09080;margin-top:5px">Home office</div></div>
+          <div class="room-card" onclick="selRoom(this)" style="border:0.5px solid #ede8e0;background:#fff;border-radius:12px;padding:11px 6px;text-align:center"><i class="ti ti-door" style="font-size:22px;color:#c8bfb0"></i><div style="font-size:10px;font-weight:500;color:#a09080;margin-top:5px">Entryway</div></div>
+        </div>
+        <div style="font-size:11px;color:#a09080;margin-bottom:7px">Design style</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">
+          <div class="style-tag" onclick="toggleTag(this)" style="border:1.5px solid #d4a96a;border-radius:20px;padding:5px 12px;font-size:12px;color:#c8985a;background:#fbf6ef">Scandinavian</div>
+          <div class="style-tag" onclick="toggleTag(this)" style="border:0.5px solid #ede8e0;border-radius:20px;padding:5px 12px;font-size:12px;color:#a09080;background:#fff">Minimalist</div>
+          <div class="style-tag" onclick="toggleTag(this)" style="border:1.5px solid #d4a96a;border-radius:20px;padding:5px 12px;font-size:12px;color:#c8985a;background:#fbf6ef">Coastal</div>
+          <div class="style-tag" onclick="toggleTag(this)" style="border:0.5px solid #ede8e0;border-radius:20px;padding:5px 12px;font-size:12px;color:#a09080;background:#fff">Bohemian</div>
+        </div>
+        <div style="font-size:11px;color:#a09080;margin-bottom:7px">Budget</div>
+        <div style="display:flex;gap:6px;margin-bottom:16px">
+          <div id="bud0" onclick="selBudget(0)" style="flex:1;border:2px solid #d4a96a;background:#fbf6ef;border-radius:10px;padding:8px 4px;text-align:center;cursor:pointer;font-size:11px;font-weight:500;color:#c8985a">Under $1k</div>
+          <div id="bud1" onclick="selBudget(1)" style="flex:1;border:0.5px solid #ede8e0;background:#fff;border-radius:10px;padding:8px 4px;text-align:center;cursor:pointer;font-size:11px;color:#a09080">$1k–$5k</div>
+          <div id="bud2" onclick="selBudget(2)" style="flex:1;border:0.5px solid #ede8e0;background:#fff;border-radius:10px;padding:8px 4px;text-align:center;cursor:pointer;font-size:11px;color:#a09080">$5k–$15k</div>
+          <div id="bud3" onclick="selBudget(3)" style="flex:1;border:0.5px solid #ede8e0;background:#fff;border-radius:10px;padding:8px 4px;text-align:center;cursor:pointer;font-size:11px;color:#a09080">$15k+</div>
+        </div>
+      </div>
+      <div style="padding:0 18px 22px;display:flex;gap:10px">
+        <div onclick="goTo(3)" style="border:0.5px solid #ede8e0;color:#a09080;border-radius:24px;padding:13px 18px;font-size:14px;cursor:pointer;background:#fff">Cancel</div>
+        <div onclick="goTo(5)" style="flex:1;background:#d4a96a;color:#fff;border-radius:24px;padding:13px;text-align:center;font-size:15px;font-weight:500;cursor:pointer">Create project</div>
+      </div>
+    </div>
+
+    <!-- SCREEN 5: Dashboard -->
+    <div id="s5" class="screen">
+      <div style="background:#fff;padding:13px 18px;display:flex;align-items:center;gap:12px;border-bottom:0.5px solid #ede8e0">
+        <i class="ti ti-arrow-left" style="font-size:20px;color:#a09080;cursor:pointer" onclick="goTo(3)"></i>
+        <div style="flex:1"><div style="font-size:15px;font-weight:500;color:#2c2c2c">My living room</div><div style="font-size:11px;color:#a09080">Scandinavian · Private</div></div>
+        <i class="ti ti-dots" style="font-size:20px;color:#a09080"></i>
+      </div>
+      <div style="background:#fff;display:flex;border-bottom:0.5px solid #ede8e0;overflow-x:auto">
+        <div class="tab-btn on" id="tb0" onclick="switchTab(0)">Overview</div>
+        <div class="tab-btn" id="tb1" onclick="switchTab(1)">Mood board</div>
+        <div class="tab-btn" id="tb2" onclick="switchTab(2)">Budget</div>
+        <div class="tab-btn" id="tb3" onclick="switchTab(3)">Team</div>
+      </div>
+      <div id="tp0" class="tab-panel on" style="padding:13px 16px 0">
+        <div style="background:#fbf6ef;border:0.5px solid #ede8e0;border-radius:14px;padding:13px;margin-bottom:11px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px">
+            <div style="font-size:12px;font-weight:500;color:#2c2c2c">Design stage</div>
+            <div style="font-size:10px;color:#a09080">Step 1 of 5</div>
+          </div>
+          <div style="display:flex;gap:4px;margin-bottom:9px">
+            <div style="flex:1;height:4px;border-radius:2px;background:#d4a96a"></div>
+            <div style="flex:1;height:4px;border-radius:2px;background:#ede8e0"></div>
+            <div style="flex:1;height:4px;border-radius:2px;background:#ede8e0"></div>
+            <div style="flex:1;height:4px;border-radius:2px;background:#ede8e0"></div>
+            <div style="flex:1;height:4px;border-radius:2px;background:#ede8e0"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between">
+            <div style="text-align:center;flex:1"><div style="width:26px;height:26px;border-radius:50%;background:#d4a96a;margin:0 auto 3px;display:flex;align-items:center;justify-content:center"><i class="ti ti-bulb" style="font-size:13px;color:#fff"></i></div><div style="font-size:9px;color:#c8985a">Inspiration</div></div>
+            <div style="text-align:center;flex:1"><div style="width:26px;height:26px;border-radius:50%;background:#ede8e0;margin:0 auto 3px;display:flex;align-items:center;justify-content:center"><i class="ti ti-ruler" style="font-size:13px;color:#c8bfb0"></i></div><div style="font-size:9px;color:#c8bfb0">Planning</div></div>
+            <div style="text-align:center;flex:1"><div style="width:26px;height:26px;border-radius:50%;background:#ede8e0;margin:0 auto 3px;display:flex;align-items:center;justify-content:center"><i class="ti ti-palette" style="font-size:13px;color:#c8bfb0"></i></div><div style="font-size:9px;color:#c8bfb0">Selection</div></div>
+            <div style="text-align:center;flex:1"><div style="width:26px;height:26px;border-radius:50%;background:#ede8e0;margin:0 auto 3px;display:flex;align-items:center;justify-content:center"><i class="ti ti-truck" style="font-size:13px;color:#c8bfb0"></i></div><div style="font-size:9px;color:#c8bfb0">Execution</div></div>
+            <div style="text-align:center;flex:1"><div style="width:26px;height:26px;border-radius:50%;background:#ede8e0;margin:0 auto 3px;display:flex;align-items:center;justify-content:center"><i class="ti ti-star" style="font-size:13px;color:#c8bfb0"></i></div><div style="font-size:9px;color:#c8bfb0">Reveal</div></div>
+          </div>
+        </div>
+        <div style="font-size:12px;font-weight:500;color:#2c2c2c;margin-bottom:9px">Get started</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="background:#fff;border:0.5px solid #ede8e0;border-radius:12px;padding:11px 13px;display:flex;align-items:center;gap:11px"><div style="width:36px;height:36px;border-radius:10px;background:#fbf6ef;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-photo" style="font-size:18px;color:#d4a96a"></i></div><div style="flex:1"><div style="font-size:12px;font-weight:500;color:#2c2c2c">Add inspiration photos</div><div style="font-size:10px;color:#a09080">Upload or pull from camera roll</div></div><i class="ti ti-chevron-right" style="font-size:15px;color:#c8bfb0"></i></div>
+          <div style="background:#fff;border:0.5px solid #ede8e0;border-radius:12px;padding:11px 13px;display:flex;align-items:center;gap:11px"><div style="width:36px;height:36px;border-radius:10px;background:#fbf6ef;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-ruler-measure" style="font-size:18px;color:#d4a96a"></i></div><div style="flex:1"><div style="font-size:12px;font-weight:500;color:#2c2c2c">Measure your space</div><div style="font-size:10px;color:#a09080">Use AR to scan room dimensions</div></div><i class="ti ti-chevron-right" style="font-size:15px;color:#c8bfb0"></i></div>
+          <div style="background:#fff;border:0.5px solid #ede8e0;border-radius:12px;padding:11px 13px;display:flex;align-items:center;gap:11px"><div style="width:36px;height:36px;border-radius:10px;background:#fbf6ef;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-sparkles" style="font-size:18px;color:#d4a96a"></i></div><div style="flex:1"><div style="font-size:12px;font-weight:500;color:#2c2c2c">Ask Dwella AI</div><div style="font-size:10px;color:#a09080">Get personalised suggestions</div></div><i class="ti ti-chevron-right" style="font-size:15px;color:#c8bfb0"></i></div>
+        </div>
+      </div>
+      <div id="tp1" class="tab-panel" style="padding:14px 16px">
+        <div style="background:#fbf6ef;border:1.5px dashed #e0cdb0;border-radius:14px;padding:28px;text-align:center">
+          <i class="ti ti-layout-board" style="font-size:34px;color:#d4a96a;opacity:0.7"></i>
+          <div style="font-size:14px;font-weight:500;color:#2c2c2c;margin:10px 0 4px">Your mood board is empty</div>
+          <div style="font-size:12px;color:#a09080;margin-bottom:14px">Save photos, swatches and ideas here</div>
+          <div style="background:#d4a96a;color:#fff;border-radius:18px;padding:9px 20px;font-size:13px;font-weight:500;display:inline-block;cursor:pointer">Add your first pin</div>
+        </div>
+      </div>
+      <div id="tp2" class="tab-panel" style="padding:14px 16px">
+        <div style="background:#fff;border:0.5px solid #ede8e0;border-radius:14px;padding:14px;margin-bottom:11px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><div style="font-size:12px;color:#a09080">Total budget</div><div style="font-size:13px;font-weight:500;color:#2c2c2c">Under $1,000</div></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:11px"><div style="font-size:12px;color:#a09080">Spent so far</div><div style="font-size:13px;font-weight:500;color:#2c2c2c">$0.00</div></div>
+          <div style="background:#f0e8dc;border-radius:6px;height:7px"><div style="width:0%;height:7px;background:#d4a96a;border-radius:6px"></div></div>
+          <div style="font-size:10px;color:#a09080;margin-top:5px;text-align:right">$0 of $1,000 used</div>
+        </div>
+        <div style="background:#fbf6ef;border:1.5px dashed #e0cdb0;border-radius:14px;padding:22px;text-align:center">
+          <i class="ti ti-receipt" style="font-size:30px;color:#d4a96a;opacity:0.7"></i>
+          <div style="font-size:13px;font-weight:500;color:#2c2c2c;margin:8px 0 4px">No items yet</div>
+          <div style="font-size:12px;color:#a09080;margin-bottom:12px">Add furniture, decor or services</div>
+          <div style="background:#d4a96a;color:#fff;border-radius:18px;padding:8px 18px;font-size:12px;font-weight:500;display:inline-block;cursor:pointer">Add an item</div>
+        </div>
+      </div>
+      <div id="tp3" class="tab-panel" style="padding:14px 16px">
+        <div style="background:#fbf6ef;border:1.5px dashed #e0cdb0;border-radius:14px;padding:28px;text-align:center">
+          <i class="ti ti-users" style="font-size:34px;color:#d4a96a;opacity:0.7"></i>
+          <div style="font-size:14px;font-weight:500;color:#2c2c2c;margin:10px 0 4px">Just you so far</div>
+          <div style="font-size:12px;color:#a09080;margin-bottom:14px">Invite friends, family or a designer</div>
+          <div style="background:#d4a96a;color:#fff;border-radius:18px;padding:9px 20px;font-size:13px;font-weight:500;display:inline-block;cursor:pointer">Invite someone</div>
+        </div>
+      </div>
+      <div style="background:#fff;border-top:0.5px solid #ede8e0;padding:11px 16px 14px;display:flex;gap:8px;margin-top:12px">
+        <div style="flex:1;background:#d4a96a;color:#fff;border-radius:22px;padding:12px;text-align:center;font-size:13px;font-weight:500;cursor:pointer"><i class="ti ti-camera" style="font-size:14px;vertical-align:-1px;margin-right:4px"></i>Scan my room</div>
+        <div style="flex:1;border:0.5px solid #ede8e0;color:#2c2c2c;border-radius:22px;padding:12px;text-align:center;font-size:13px;cursor:pointer;background:#fff"><i class="ti ti-sparkles" style="font-size:14px;vertical-align:-1px;margin-right:4px;color:#d4a96a"></i>Ask AI</div>
+      </div>
+    </div>
+
+  </div><!-- end phone -->
+
+  <div style="margin-top:20px;display:flex;align-items:center;gap:10px">
+    <button class="home-btn" onclick="goTo(0)" style="background:#f0e8dc;color:#2c2c2c;font-size:13px;padding:10px 20px">↺ Restart</button>
+    <div id="footer-label" style="font-size:13px;color:#a09080;font-family:-apple-system,sans-serif">Screen 1 of 6 · Palette selection</div>
+  </div>
+
+</div><!-- end phone-wrap -->
+
+<script>
+const screenLabels = [
+  'Screen 1 of 6 · Palette selection',
+  'Screen 2 of 6 · Profile setup',
+  'Screen 3 of 6 · Permissions',
+  'Screen 4 of 6 · Home screen',
+  'Screen 5 of 6 · New project',
+  'Screen 6 of 6 · Project dashboard'
+];
+const topLabels = [
+  '1 of 6 · Palette','2 of 6 · Profile','3 of 6 · Permissions',
+  '4 of 6 · Home','5 of 6 · New project','6 of 6 · Dashboard'
+];
+const palNames = ['Warm linen','Coastal breeze','Terracotta','Studio noir','Garden fresh'];
+const palColors = ['#d4a96a','#5b9db8','#e86040','#222222','#4a8c5c'];
+
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach((s,i) => s.classList.toggle('active', i===n));
+  for(let i=0;i<6;i++) {
+    const d = document.getElementById('d'+i);
+    if(d) d.classList.toggle('on', i<=n);
+  }
+  document.getElementById('screen-label').textContent = topLabels[n];
+  document.getElementById('footer-label').textContent = screenLabels[n];
+}
+
+function selPal(id) {
+  document.querySelectorAll('.pal-card').forEach((c,i) => {
+    const ch = document.getElementById('pc'+i);
+    if(i===id) {
+      c.style.border = '2px solid '+palColors[id];
+      c.style.background = '#fbf6ef';
+      ch.style.background = palColors[id];
+      ch.querySelector('i').style.color = '#fff';
+    } else {
+      c.style.border = '0.5px solid #ede8e0';
+      c.style.background = '#fff';
+      ch.style.background = '#e8e0d8';
+      ch.querySelector('i').style.color = '#c8bfb0';
+    }
+  });
+  document.getElementById('pal-btn').textContent = 'Continue with '+palNames[id];
+  document.getElementById('pal-btn').style.background = palColors[id];
+}
+
+function toggleTag(el) {
+  const on = el.style.borderWidth === '1.5px';
+  el.style.border = on ? '0.5px solid #ede8e0' : '1.5px solid #d4a96a';
+  el.style.color = on ? '#a09080' : '#c8985a';
+  el.style.background = on ? '#fff' : '#fbf6ef';
+}
+
+function grantPerm(key) {
+  const el = document.getElementById(key+'-btn');
+  el.textContent = 'Allowed';
+  el.style.background = '#f0f5f0';
+  el.style.color = '#4a8c5c';
+}
+
+function selRoom(el) {
+  document.querySelectorAll('.room-card').forEach(c => {
+    c.style.border = '0.5px solid #ede8e0';
+    c.style.background = '#fff';
+    c.querySelector('i').style.color = '#c8bfb0';
+    c.querySelector('div').style.color = '#a09080';
+  });
+  el.style.border = '2px solid #d4a96a';
+  el.style.background = '#fbf6ef';
+  el.querySelector('i').style.color = '#d4a96a';
+  el.querySelector('div').style.color = '#c8985a';
+}
+
+function selBudget(id) {
+  for(let i=0;i<4;i++) {
+    const el = document.getElementById('bud'+i);
+    const on = i===id;
+    el.style.border = on ? '2px solid #d4a96a' : '0.5px solid #ede8e0';
+    el.style.background = on ? '#fbf6ef' : '#fff';
+    el.style.color = on ? '#c8985a' : '#a09080';
+    el.style.fontWeight = on ? '500' : '400';
+  }
+}
+
+function switchTab(n) {
+  for(let i=0;i<4;i++) {
+    document.getElementById('tb'+i).classList.toggle('on', i===n);
+    document.getElementById('tp'+i).classList.toggle('on', i===n);
+  }
+}
+</script>
+</body>
+</html>
